@@ -1,4 +1,9 @@
-# CodeSync - Real-time Collaborative Code Editor
+# CodeSync: Real-Time Collaborative Code Editor (Flask, Socket.IO, Ace)
+
+<!-- overview -->
+**CodeSync is a browser-based collaborative code editor** with live cursors, chat, code execution and an AI assistant (Gemini, OpenAI, Claude, Groq). Built with Python, Flask-SocketIO and Ace Editor. [Live demo](https://codesync-collabrative-code-editor.onrender.com/)
+
+<!-- /overview -->
 
 A collaborative coding platform with real-time synchronization, multi-language support, and AI assistance.
 
@@ -8,7 +13,7 @@ A collaborative coding platform with real-time synchronization, multi-language s
 - **Multi-language Support** - Python, JavaScript, Java, C/C++, Go, Rust, and more
 - **Code Execution** - Run code directly in the browser
 - **AI Assistant** - Get help with debugging and code optimization (Gemini, OpenAI, Claude, Groq)
-- **Built-in Terminal** - Execute commands in a sandboxed environment
+- **Built-in Terminal** - Run allow-listed commands on the host (not sandboxed)
 - **File Management** - Create, edit, delete files in organized rooms
 - **Live Chat** - Communicate with teammates in real-time
 
@@ -22,11 +27,11 @@ A collaborative coding platform with real-time synchronization, multi-language s
 
 ```bash
 # Clone the repository
-git clone https://github.com/yourusername/codesync.git
-cd codesync
+git clone https://github.com/Rugvedrc/CodeSync-Collabrative-Code-Editor.git
+cd CodeSync-Collabrative-Code-Editor
 
 # Install dependencies
-pip install flask flask-socketio python-socketio
+pip install -r requirements.txt
 
 # Run the application
 python app.py
@@ -66,9 +71,9 @@ Python • JavaScript • TypeScript • Java • C • C++ • Go • Rust • 
 ## 🔌 Main API Endpoints
 
 - `GET /api/files/<room_id>` - List files
-- `POST /api/file/<room_id>/<filename>` - Save file
-- `POST /api/execute` - Execute code
-- `POST /api/ai_assist` - AI assistance
+- `POST /api/save_file` - Save file
+- `POST /api/run` - Execute code
+- `POST /api/ai_chat` - AI assistance
 
 ## 🔒 Security Notes
 
@@ -88,12 +93,24 @@ Contributions are welcome! Feel free to:
 
 ## 📝 License
 
-MIT License - feel free to use this project for learning and development.
+[MIT License](LICENSE) - feel free to use this project for learning and development.
 
-## 👨‍💻 Author
+## FAQ
 
-Made with ❤️ by Rugved Chandekar
+### How does real-time sync work?
 
----
+Clients in a room exchange code and cursor events over WebSockets using Flask-SocketIO.
 
-⭐ Star this repo if you find it helpful!
+### Is code execution sandboxed?
+
+No. Code and terminal commands run on the host, so do not expose it publicly without isolation and authentication.
+
+### Does the AI assistant need an API key?
+
+Yes, for the provider you choose.
+
+## Author
+
+Built by **[Rugved Rajesh Chandekar](https://rugved.me/)** ([@Rugvedrc](https://github.com/Rugvedrc)), AI/ML and backend engineer in Bengaluru, India.
+
+[Website](https://rugved.me/) · [LinkedIn](https://linkedin.com/in/rugvedchandekar) · [Google Scholar](https://scholar.google.co.in/citations?user=ujRXbHoAAAAJ&hl=en) · [ORCID](https://orcid.org/0009-0009-4584-0541)
